@@ -54,6 +54,13 @@ ng e2e
 
 Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
 
+## Project Links
+
+| Description | Link |
+|---|---|
+| GitHub Repository | [OtoMimi Repository](https://github.com/ardini101/otomimi) |
+| Live Website | [Visit OtoMimi](https://ardini101.github.io/otomimi/) |
+
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
