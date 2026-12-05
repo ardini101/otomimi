@@ -1,1 +1,58 @@
-/* You can add global styles to this file, and also import other style files */
+
+/* =================================
+   OTOMIMI - GLOBAL STYLES
+   ================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Poppins:wght@600;700&display=swap');
+
+:root {
+  /* Pastel Blue */
+  --pastel-blue: #cfe8ff;
+  --pastel-blue-deep: #3b6ea5;
+  --pastel-blue-soft: #eef6ff;
+
+  /* Pastel Pink */
+  --pastel-pink: #ffd6e7;
+  --pastel-pink-deep: #b84a78;
+  --pastel-pink-soft: #fff2f7;
+
+  /* Pastel Yellow */
+  --pastel-yellow: #fff1b8;
+  --pastel-yellow-deep: #8c6500;
+  --pastel-yellow-soft: #fffbeb;
+
+  /* General Colors */
+  --bg-page: #fcfdff;
+  --bg-surface: #ffffff;
+  --text-main: #1e293b;
+  --text-muted: #526071;
+  --border-soft: #e2e8f0;
+
+  /* Design */
+  --radius-lg: 16px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+  --shadow-card: 0 4px 16px rgba(30, 41, 59, 0.05);
+}
+
+/* Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  line-height: 1.6;
+}
+
+.jp-text {
+  font-family: 'Noto Sans JP', sans-serif;
+}
+
+.heading-font {
+  font-family: 'Poppins', sans-serif;
+}
