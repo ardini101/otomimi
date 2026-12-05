@@ -18,7 +18,7 @@ export class App {
   getImagePath(word: Onomatopoeia): string {
     const slug = word.id === 1 ? 'wanwan' : word.romaji.toLowerCase().replace(/\s+/g, '-');
 
-    return `/images/mimi/${String(word.id).padStart(2, '0')}_${slug}.png`;
+    return `images/mimi/${String(word.id).padStart(2, '0')}_${slug}.png`;
   }
 
   get totalGiongo() {
@@ -123,8 +123,20 @@ export class App {
     ];
   }
 
-  selectWord(word: Onomatopoeia) {
+  selectWord(word: Onomatopoeia): void {
     this.selectedWord = word;
+
+    // Kosongkan ruangan carian
+    this.searchText = '';
+    this.searchPerformed = false;
+
+    // Scroll ke kad paparan perkataan
+    setTimeout(() => {
+      document.querySelector('.word-detail')?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start',
+      });
+    }, 100);
   }
 
   showAllWords(): void {
@@ -209,7 +221,13 @@ export class App {
 
     const results = this.filteredWords;
 
-    this.selectedWord = results.length > 0 ? results[0] : null;
+    if (results.length > 0) {
+      const word = results[0];
+
+      this.selectWord(word);
+    } else {
+      this.selectedWord = null;
+    }
   }
 
   speakJapanese(text: string): void {
@@ -228,7 +246,7 @@ export class App {
 
     const fileName = `${fileNumber} ${fileStem}.m4a.mp4`;
 
-    const audioPath = `/audio-otomimi/${encodeURIComponent(fileName)}`;
+    const audioPath = `audio-otomimi/${encodeURIComponent(fileName)}`;
 
     // Hentikan audio sebelumnya jika masih dimainkan
     if (this.currentAudio) {
